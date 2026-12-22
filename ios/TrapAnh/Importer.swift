@@ -13,7 +13,9 @@ enum ImportError: LocalizedError { case unreadable, save, live
 /// Nhập từ thư viện Ảnh rồi hỏi xóa bản gốc bằng hộp thoại của iOS.
 @MainActor @Observable final class Importer {
     static let shared = Importer()
-    var total = 0, finished = 0, running = false
+    var total = 0
+    var finished = 0
+    var running = false
     var result: String?
     private(set) var failures: [String] = []
     /// Ảnh gốc đã vào kho an toàn, chờ người dùng cho phép xóa.
