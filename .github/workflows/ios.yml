@@ -7,13 +7,33 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-15
-    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-15, macos-26] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Build
+        working-directory: ios
         run: |
-          set -o pipefail
-          cd ios && xcodebuild -version
-          xcodebuild -project TrapAnh.xcodeproj -scheme TrapAnh -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build > /tmp/build.log 2>&1 || { grep -E "error:|warning: .*TrapAnh" /tmp/build.log | sort -u | sed "s#$PWD/##" | head -60 | while read -r l; do echo "::error::$l"; done; tail -30 /tmp/build.log; exit 1; }
-          echo OK
+          xcodebuild -version
+          xcodebuild -project TrapAnh.xcodeproj -scheme TrapAnh -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd build-for-testing > /tmp/build.log 2>&1 || { grep -E "error:" /tmp/build.log | sort -u | sed "s#$PWD/##" | head -40 | while read -r l; do echo "::error::$l"; done; tail -20 /tmp/build.log; exit 1; }
+      - name: Test
+        working-directory: ios
+        run: |
+          D=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print([d['udid'] for k,v in sorted(json.load(sys.stdin)['devices'].items()) if 'iOS' in k for d in v if d['name'].startswith('iPhone') and 'SE' not in d['name']][-1])")
+          xcrun simctl boot $D && xcrun simctl bootstatus $D > /dev/null
+          xcodebuild -project TrapAnh.xcodeproj -scheme TrapAnh -destination "id=$D" -derivedDataPath /tmp/dd -resultBundlePath /tmp/r.xcresult test-without-building > /tmp/test.log 2>&1; R=$?
+          grep -E "error:|Test Case.*(passed|failed)" /tmp/test.log | sort -u | sed 's/^/TEST /'
+          xcrun xcresulttool export attachments --path /tmp/r.xcresult --output-path /tmp/att > /dev/null 2>&1
+          python3 - <<'P'
+          import json,subprocess,base64
+          for t in json.load(open('/tmp/att/manifest.json')):
+              for a in t['attachments']:
+                  n=a['suggestedHumanReadableName'].split('_')[0]
+                  if a['exportedFileName'].endswith('png') or a['exportedFileName'].endswith(('jpg','jpeg','heic')):
+                      subprocess.run(['sips','-s','format','jpeg','-s','formatOptions','45','--resampleWidth','300','/tmp/att/'+a['exportedFileName'],'--out','/tmp/o.jpg'],capture_output=True)
+                      print('SHOT',n,base64.b64encode(open('/tmp/o.jpg','rb').read()).decode())
+          P
+          exit $R
