@@ -1,0 +1,19 @@
+name: ios
+on:
+  push:
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          set -o pipefail
+          cd ios && xcodebuild -version
+          xcodebuild -project TrapAnh.xcodeproj -scheme TrapAnh -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build > /tmp/build.log 2>&1 || { grep -E "error:|warning: .*TrapAnh" /tmp/build.log | sort -u | sed "s#$PWD/##" | head -60 | while read -r l; do echo "::error::$l"; done; tail -30 /tmp/build.log; exit 1; }
+          echo OK

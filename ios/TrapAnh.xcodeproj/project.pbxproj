@@ -1,0 +1,97 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		A10000000000000000000001 /* TrapAnh.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TrapAnh.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000002 /* TrapAnh */ = {isa = PBXFileSystemSynchronizedRootGroup; path = TrapAnh; sourceTree = "<group>"; };
+		A10000000000000000000003 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000004 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000005 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000006 = {isa = PBXGroup; children = ( A10000000000000000000002, A10000000000000000000007, ); sourceTree = "<group>"; };
+		A10000000000000000000007 /* Products */ = {isa = PBXGroup; children = ( A10000000000000000000001, ); name = Products; sourceTree = "<group>"; };
+		A10000000000000000000008 /* TrapAnh */ = {isa = PBXNativeTarget; buildConfigurationList = A10000000000000000000011; buildPhases = ( A10000000000000000000004, A10000000000000000000003, A10000000000000000000005, ); buildRules = ( ); dependencies = ( ); fileSystemSynchronizedGroups = ( A10000000000000000000002, ); name = TrapAnh; productName = TrapAnh; productReference = A10000000000000000000001; productType = "com.apple.product-type.application"; };
+		A10000000000000000000009 /* Project object */ = {isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600; }; buildConfigurationList = A10000000000000000000010; developmentRegion = vi; hasScannedForEncodings = 0; knownRegions = ( vi, en, Base, ); mainGroup = A10000000000000000000006; preferredProjectObjectVersion = 77; productRefGroup = A10000000000000000000007; projectDirPath = ""; projectRoot = ""; targets = ( A10000000000000000000008, ); };
+		A10000000000000000000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				CLANG_ENABLE_MODULES = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				ENABLE_TESTABILITY = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+			};
+			name = Debug;
+		};
+		A10000000000000000000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A10000000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Tráp ảnh";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Để nhập ảnh, giữ nguyên Live Photo và xóa bản gốc khi bạn cho phép.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Để lưu ảnh từ kho trở lại ứng dụng Ảnh.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Để chụp ảnh và quay video thẳng vào kho.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Để ghi tiếng khi quay video.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Để mở kho ảnh bằng Face ID.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sdboy4452caidau.trapanh;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A10000000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Tráp ảnh";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Để nhập ảnh, giữ nguyên Live Photo và xóa bản gốc khi bạn cho phép.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Để lưu ảnh từ kho trở lại ứng dụng Ảnh.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Để chụp ảnh và quay video thẳng vào kho.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Để ghi tiếng khi quay video.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Để mở kho ảnh bằng Face ID.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sdboy4452caidau.trapanh;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A10000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = ( A10000000000000000000012, A10000000000000000000013, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A10000000000000000000011 = {isa = XCConfigurationList; buildConfigurations = ( A10000000000000000000014, A10000000000000000000015, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = A10000000000000000000009 /* Project object */;
+}
