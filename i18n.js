@@ -229,8 +229,8 @@ Xong|Done
 Sai|Wrong PIN
 lần. Thử lại sau|times. Try again in
 giây.|seconds.
-Từ 4 đến 8 số, rồi bấm Xong.|4 to 8 digits, then tap Done.
-Mã PIN cần ít nhất 4 số.|The PIN needs at least 4 digits.
+Chọn độ dài, rồi nhập mã.|Choose a length, then enter your PIN.
+số|digits
 Nhập lại mã PIN|Repeat your PIN
 Nhập lại đúng mã vừa chọn.|Enter the same PIN again.
 Hai lần nhập chưa giống nhau. Chọn lại mã PIN.|The two entries don't match. Choose your PIN again.

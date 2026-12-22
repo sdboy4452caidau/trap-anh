@@ -32,7 +32,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 #lock h1{margin:0;font-size:clamp(26px,7vw,34px);line-height:1.1;font-weight:700}
 #lock p{margin:8px auto 0;max-width:34ch;color:#ffdcd2;min-height:2.9em}
 #lock .art{width:min(44vw,24vh,210px);flex:none}
-#dots{display:flex;gap:14px;height:18px;justify-content:center}#dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold)}#dots i.on{background:var(--gold)}
+#len{display:flex;gap:4px;background:var(--deep);border-radius:14px;padding:4px;width:min(300px,100%)}#len button{flex:1;min-height:44px;border-radius:10px;font-weight:600}#len .on{background:var(--gold);color:var(--deep)}#dots{display:flex;gap:14px;height:18px;justify-content:center}#dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold)}#dots i.on{background:var(--gold)}
 #pad{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.6vh,14px);width:min(300px,100%)}
 #pad button{height:clamp(50px,8.4vh,68px);border-radius:16px;background:var(--deep);font-size:26px;font-weight:500;display:grid;place-items:center}#pad button:active{background:var(--gold);color:var(--deep)}#pad .t{background:none;font-size:15px;font-weight:600}
 #lock .link{color:#fff;text-decoration:underline;min-height:44px;padding:0 12px;font-size:15px}
@@ -46,6 +46,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     <path d="M70 76h60v48H70z" fill="#5a0d09"/><path d="M70 72h60v48H70z" fill="#f3b93b"/><path d="M76 78h48v36H76z" fill="#8f1d16"/><path d="M100 86a7 7 0 0 0-4 12.700l-3 10.300h14l-3-10.300a7 7 0 0 0-4-12.700z" fill="#fff3e4"/>
   </svg>
   <div><h1 id="lt">Tráp ảnh</h1><p id="lm" role="status">Đang mở kho…</p></div>
+  <div id="len" role="group" hidden></div>
   <div id="dots" aria-hidden="true"></div>
   <div id="pad" hidden></div>
   <div><button class="link" id="forgot" hidden>Quên mã PIN?</button><button class="link" id="lg" lang="en">English</button></div>

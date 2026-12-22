@@ -407,13 +407,16 @@ async function key(k) {
 function lock() { S.locked = true; S.un.clear(); S.sel = null; S.at = null; S.tab = 'alb'; S.q = ''; stop(); if (V) shut(); close(null); for (const i of ['main', 'head', 'crumb', 'nav', 'bar']) { $(i).innerHTML = ''; $(i)._h = ''; } $('main').dataset.kind = ''; $('toast').hidden = true; $('app').inert = true; $('lock').hidden = false; upbar(); if (S.set?.pin) gate(); }
 function gate() {
   L.again = gate;
-  $('pad').hidden = false; $('forgot').hidden = false; L.buf = ''; L.need = S.set.pin.n; say(tr('Nhập mã PIN'), '');
+  $('len').hidden = true; $('pad').hidden = false; $('forgot').hidden = false; L.buf = ''; L.need = S.set.pin.n; say(tr('Nhập mã PIN'), '');
   L.on = async v => { if (await fits(v, S.set.pin)) { L.miss = 0; enter(); return; } shake(); if (++L.miss >= 5) { let s = Math.min(300, 30 * 2 ** (L.miss - 5)); while (s) { say('', tr`Sai ${L.miss} lần. Thử lại sau ${s--} giây.`); await wait(1000); } say('', ''); } else say('', tr('Mã PIN chưa đúng.')); }; dots();
 }
 function enter() { S.locked = false; L.on = null; $('lock').hidden = true; $('app').inert = false; render(); upbar(); }
-function create(t, ok) {
-  let first = ''; $('pad').hidden = false; $('forgot').hidden = true; L.buf = ''; L.need = 0; L.again = () => create(t, ok); say(t(), tr('Từ 4 đến 8 số, rồi bấm Xong.')); dots();
-  L.on = async v => { if (!first) { if (v.length < 4) { shake(); return say('', tr('Mã PIN cần ít nhất 4 số.')); } first = v; L.need = v.length; return say(tr('Nhập lại mã PIN'), tr('Nhập lại đúng mã vừa chọn.')); } if (v !== first) { first = ''; L.need = 0; shake(); return say(t(), tr('Hai lần nhập chưa giống nhau. Chọn lại mã PIN.')); } await ok(v); };
+function create(t, ok, n = 6) { // n: 4, 6 hoặc 8 số
+  let first = ''; const len = $('len'), pick = k => { n = k; L.buf = ''; L.need = n; len.innerHTML = [4, 6, 8].map(x => tr`<button data-n="${x}" class="${x === n ? 'on' : ''}" aria-pressed="${x === n}">${x} số</button>`).join(''); dots(); };
+  const again = m => { first = ''; len.hidden = false; say(t(), m || tr('Chọn độ dài, rồi nhập mã.')); pick(n); };
+  $('pad').hidden = false; $('forgot').hidden = true; L.again = () => create(t, ok, n); again();
+  len.onclick = e => { const b = e.target.closest('button'); if (b && !L.busy) pick(+b.dataset.n); };
+  L.on = async v => { if (!first) { first = v; len.hidden = true; return say(tr('Nhập lại mã PIN'), tr('Nhập lại đúng mã vừa chọn.')); } if (v !== first) { shake(); return again(tr('Hai lần nhập chưa giống nhau. Chọn lại mã PIN.')); } len.hidden = true; await ok(v); };
 }
 async function showRec(r) {
   const c = r.match(/.{4}/g).join('-'); const p = dialog(tr`<h3>Lưu lại mã khôi phục</h3><p>Đây là cách duy nhất để đặt lại mã PIN hoặc mật khẩu album khi bạn quên. Mã chỉ hiện một lần, hãy chép vào nơi an toàn.</p><div class="code">${c}</div><p class="err" role="status"></p><div class="act"><button class="btn alt" id="cp">Sao chép</button><button class="btn" id="cok">Tôi đã lưu</button></div>`, true);
