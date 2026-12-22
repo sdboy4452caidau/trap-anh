@@ -1,6 +1,7 @@
 {
 const $ = i => document.getElementById(i), MB = 1048576, CAP = 32 * MB, DAY = 864e5;
 const P = {
+  bin2: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11.500l4 4M14 11.500l-4 4',
   back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', plus: 'M12 5v14M5 12h14', x: 'M6 6l12 12M18 6L6 18', dots: 'M5 12h.01M12 12h.01M19 12h.01',
   album: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', img: 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15 9h.01', all: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5', gear: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4', lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3M12 15v2', open: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 7.500-2M12 15v2',
@@ -129,21 +130,27 @@ function settings() {
   shell('set', '<div class="wrap" id="setw" style="max-width:680px"></div>'); if ($('setw').contains(document.activeElement)) return;
   $('setw').innerHTML = tr`<h2 style="margin-top:4px">Dung lượng</h2>${u && LOCAL ? tr`<b style="font-size:26px;line-height:1.2">${size(u.bytes)}</b>${u.maxBytes ? tr` <span style="color:var(--dim)">trên khoảng ${size(u.maxBytes)} trình duyệt cho phép</span><div class="meter"><i style="width:${pc}%"></i></div>` : ''}` : u ? tr`<b style="font-size:26px;line-height:1.2">${size(u.bytes)}</b> <span style="color:var(--dim)">trên ${size(u.maxBytes)}</span><div class="meter"><i style="width:${pc}%"></i></div><small style="color:var(--dim)">${nf(u.files)} trên ${nf(u.maxFiles)} tệp. Mỗi ảnh thường dùng 2 tệp: bản gốc và ảnh xem trước.</small>` : tr('<p style="color:var(--dim)">Đang đo…</p>')}
   <h2>Nhập ảnh</h2>${pick('s-qual', tr('Chất lượng ảnh'), tr('Video luôn giữ nguyên chất lượng'), s.qual || 'full', [['full', tr('Ảnh gốc')], ['lite', tr('Tiết kiệm')]])}
-  <h2>Hiển thị</h2>${pick('s-lang', LANG === 'vi' ? 'Ngôn ngữ (Language)' : 'Language (Ngôn ngữ)', '', LANG, [['vi', 'Tiếng Việt'], ['en', 'English']])}${pick('s-cols', tr('Số cột trên điện thoại'), '', s.cols || 4, [[3, tr('3 cột')], [4, tr('4 cột')], [5, tr('5 cột')]])}
+  <h2>Hiển thị</h2><div class="sws" role="group" aria-label="${tr('Màu giao diện')}">${COLORS.map(([k, c, l]) => `<button data-c="${k}" style="background:${c}" class="${(s.color || 'blue') === k ? 'on' : ''}" aria-pressed="${(s.color || 'blue') === k}" aria-label="${tr(l)}"></button>`).join('')}</div>${pick('s-lang', LANG === 'vi' ? 'Ngôn ngữ (Language)' : 'Language (Ngôn ngữ)', '', LANG, [['vi', 'Tiếng Việt'], ['en', 'English']])}${pick('s-cols', tr('Số cột trên điện thoại'), '', s.cols || 4, [[3, tr('3 cột')], [4, tr('4 cột')], [5, tr('5 cột')]])}
   <h2>Bảo mật</h2>${pick('s-auto', tr('Tự khóa khi rời app'), '', s.auto ?? 1, [[0, tr('Ngay lập tức')], [1, tr('Sau 1 phút')], [5, tr('Sau 5 phút')], [15, tr('Sau 15 phút')]])}
   <button class="row" data-do="newpin"><span>Đổi mã PIN</span>${ic('next')}</button><button class="row" data-do="newrec"><span>Tạo mã khôi phục mới<small>Mã cũ sẽ hết hiệu lực</small></span>${ic('next')}</button><button class="row" data-do="lock"><span>Khóa ngay</span>${ic('lock')}</button>
   ${LOCAL ? tr`<p style="color:var(--dim);font-size:15px;margin-top:20px">Ảnh và video chỉ nằm trong trình duyệt trên máy này, không gửi lên mạng. Xóa dữ liệu trình duyệt là mất hết, nên hãy giữ thêm một bản ở nơi khác. Mã PIN chỉ che màn hình, không mã hóa tệp.</p>` : tr`<p style="color:var(--dim);font-size:15px;margin-top:20px">Mã PIN và mật khẩu album che nội dung trên màn hình này. Tệp được lưu cùng trang trong tài khoản Claude của bạn và không được mã hóa bằng mã PIN, vì vậy đừng chia sẻ trang này cho người khác.</p>`}`;
 }
 const meter = () => assets?.list().then(r => { S.usage = r.usage; if (S.tab === 'set') draw(); }).catch(() => {});
 
+/* ---------- Màu giao diện ---------- */
+const COLORS = [['blue', '#2457dc', 'Xanh dương'], ['red', '#8f1d16', 'Đỏ'], ['purple', '#6a35b8', 'Tím'], ['pink', '#b8286b', 'Hồng'], ['teal', '#0b6b74', 'Xanh ngọc'], ['black', '#24262c', 'Đen']];
+function setColor(c) { const x = COLORS.find(k => k[0] === c) || COLORS[0]; document.documentElement.dataset.c = x[0]; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = x[1]; try { localStorage.setItem('trap-color', x[0]); } catch {} }
+{ let c; try { c = localStorage.getItem('trap-color'); } catch {} setColor(c); }
+
 /* ---------- Hộp thoại ---------- */
 let done = null; const D = $('dlg');
 const close = v => { const f = done; done = null; if (D.open) D.close(); f?.(v); };
 D.addEventListener('cancel', e => { e.preventDefault(); if (!D.dataset.must) close(null); });
 D.addEventListener('click', e => { if (e.target === D && !D.dataset.must) close(null); });
-function dialog(html, must) { close(null); D.dataset.must = must ? 1 : ''; D.firstElementChild.innerHTML = html; D.showModal(); D.scrollTop = 0; return new Promise(r => done = r); }
+function dialog(html, must) { close(null); D.className = ''; D.dataset.must = must ? 1 : ''; D.firstElementChild.innerHTML = html; D.showModal(); D.scrollTop = 0; return new Promise(r => done = r); }
 function ask({ t, p, f = [], ok = tr('Lưu'), bad, check, alt, must }) {
-  const r = dialog(`<h3 tabindex="-1">${esc(t)}</h3>${p ? `<p>${p}</p>` : ''}${f.map((x, i) => `<label for="f${i}">${x.l}</label>${x.area ? `<textarea id="f${i}" rows="5" placeholder="${esc(x.ph)}"></textarea>` : `<input id="f${i}" type="${x.pw ? 'password' : 'text'}" value="${esc(x.v)}" autocomplete="${x.pw ? 'new-password' : 'off'}" ${x.up ? 'autocapitalize="characters"' : ''} maxlength="200">`}`).join('')}<p class="err" role="alert"></p>${alt ? `<button data-alt style="min-height:44px;text-decoration:underline">${alt}</button>` : ''}<div class="act">${must ? '' : tr('<button class="btn alt" data-no>Hủy</button>')}<button class="btn${bad ? ' bad' : ''}" data-ok>${ok}</button></div>`, must);
+  const r = dialog(tr`${bad ? tr`<span class="binic">${ic('bin2')}</span><button class="popx" data-no aria-label="Đóng">${ic('x')}</button>` : ''}<h3 tabindex="-1">${esc(t)}</h3>${p ? `<p>${p}</p>` : ''}${f.map((x, i) => `<label for="f${i}">${x.l}</label>${x.area ? `<textarea id="f${i}" rows="5" placeholder="${esc(x.ph)}"></textarea>` : `<input id="f${i}" type="${x.pw ? 'password' : 'text'}" value="${esc(x.v)}" autocomplete="${x.pw ? 'new-password' : 'off'}" ${x.up ? 'autocapitalize="characters"' : ''} maxlength="200">`}`).join('')}<p class="err" role="alert"></p>${alt ? `<button data-alt style="min-height:44px;text-decoration:underline">${alt}</button>` : ''}<div class="act">${must || bad ? '' : tr('<button class="btn alt" data-no>Hủy</button>')}<button class="btn${bad ? ' bad' : ''}" data-ok>${ok}</button></div>`, must);
+  if (bad) D.className = 'pop';
   const go = async () => { const v = f.map((_, i) => $('f' + i).value), b = D.querySelector('[data-ok]'); if (b.disabled) return; b.disabled = true; let e = null; try { e = await check?.(...v); } catch (x) { e = why(x); } if (!b.isConnected) return; b.disabled = false; if (e) D.querySelector('.err').textContent = e; else close(f.length ? v : true); };
   D.querySelector('[data-ok]').onclick = go; const no = D.querySelector('[data-no]'); if (no) no.onclick = () => close(null); const al = D.querySelector('[data-alt]'); if (al) al.onclick = () => close('alt');
   D.querySelectorAll('input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); go(); } }); (D.querySelector('input,textarea') || D.querySelector('h3')).focus(); return r;
@@ -241,10 +248,14 @@ function upbar() {
   const busy = Q.run || Q.jobs.length;
   el.innerHTML = busy ? tr`<b>Đang nhập ${nf(Math.min(n + 1, Q.all))} trên ${nf(Q.all)}</b><br>Giữ app mở cho đến khi xong.<div class="meter"><i style="width:${n / Q.all * 100}%"></i></div>` : tr`<b>${Q.ok ? tr`Đã nhập ${nf(Q.ok)} mục.` : ''} ${nf(Q.bad.length)} mục chưa nhập được</b><br>${[...new Set(Q.bad.map(j => j.why))].slice(0, 3).map(esc).join('<br>')}<br><button data-do="retry">Thử lại</button><button data-do="dismiss">Bỏ qua</button>`;
 }
+async function imported(n) { // trình duyệt không cho phép trang web xóa trong ứng dụng Ảnh, nên chỉ hướng dẫn
+  if (S.set?.tip === 0 || D.open || V || R) return toast(tr`Đã nhập ${nf(n)} mục`);
+  if (await ask({ t: tr`Đã nhập ${nf(n)} mục`, p: tr('Bản gốc vẫn còn trong ứng dụng Ảnh. Sau khi kiểm tra ảnh trong kho, bạn mở ứng dụng Ảnh, chọn các ảnh đó rồi bấm thùng rác để xóa.'), ok: 'OK', must: true, alt: tr('Không nhắc lại') }) === 'alt') await conf({ tip: 0 });
+}
 async function worker() {
   Q.run++;
   while (Q.jobs.length) { const j = Q.jobs.shift(); try { await store(j); Q.ok++; } catch (e) { console.warn(e); j.why = why(e); Q.bad.push(j); if (/quota/.test(e?.code || '')) { Q.jobs.forEach(x => x.why = j.why); Q.bad.push(...Q.jobs.splice(0)); } } upbar(); }
-  if (!--Q.run) { meter(); if (!Q.bad.length) { const n = Q.ok; Q.all = Q.ok = 0; if (!S.locked) toast(tr`Đã nhập ${nf(n)} mục. Kiểm tra lại trước khi xóa bản gốc trong ứng dụng Ảnh.`, 5500); } upbar(); }
+  if (!--Q.run) { meter(); if (!Q.bad.length) { const n = Q.ok; Q.all = Q.ok = 0; if (!S.locked) imported(n); } upbar(); }
 }
 const addFiles = guard(async files => {
   if (!files.length) return; let to = S.tab === 'alb' ? S.at : null; if (!to) to = await place(tr`Lưu ${nf(files.length)} mục vào`); if (!to) return;
@@ -266,7 +277,7 @@ const act = guard(async (k, ids) => {
   ids = [...ids]; if (!ids.length) return;
   if (k === 'fav') { const on = !ids.every(i => S.it.get(i)?.fav); await upd(ids, () => ({ fav: on })); S.sel = null; }
   if (k === 'move') { const to = await place(tr`Chuyển ${nf(ids.length)} mục vào`); if (!to) return; if (await upd(ids, () => ({ album: to }))) toast(tr('Đã chuyển')); S.sel = null; }
-  if (k === 'del') { const t = Date.now(); if (await upd(ids, () => ({ del: t }))) toast(tr`Đã đưa ${nf(ids.length)} mục vào Thùng rác`); S.sel = null; }
+  if (k === 'del') { if (!await ask({ t: ids.length > 1 ? tr`Xóa ${nf(ids.length)} mục?` : tr('Xóa?'), p: ids.length > 1 ? tr('Các mục này sẽ chuyển vào Thùng rác.') : tr('Mục này sẽ chuyển vào Thùng rác.'), ok: tr('Xóa'), bad: 1 })) return; const t = Date.now(); if (await upd(ids, () => ({ del: t }))) toast(tr`Đã đưa ${nf(ids.length)} mục vào Thùng rác`); S.sel = null; }
   if (k === 'copy') { const to = await place(tr`Sao chép ${nf(ids.length)} mục vào`); if (!to) return; const bad = await pool(ids, 4, async i => { const { id, ...x } = S.it.get(i); await put(() => col('items').doc().set({ ...x, album: to, t: Date.now() })); }); toast(bad ? tr`${nf(bad)} mục chưa sao chép được. Hãy thử lại.` : tr('Đã sao chép')); S.sel = null; }
   if (k === 'save') for (const i of ids) await save(S.it.get(i));
   draw();
@@ -365,7 +376,7 @@ const DO = {
 const conf = async o => { await put(() => setDoc().update(o)); S.set = { ...S.set, ...o }; draw(); };
 $('app').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if (d.do) DO[d.do](); else if (d.m) albMenu(d.m); else if ('a' in d) go(d.a); else if (d.f) { S.filt = d.f; S.show = 180; draw(); }
+  if (d.do) DO[d.do](); else if (d.c) { setColor(d.c); b.blur(); conf({ color: d.c }).catch(e => toast(why(e))); } else if (d.m) albMenu(d.m); else if ('a' in d) go(d.a); else if (d.f) { S.filt = d.f; S.show = 180; draw(); }
   else if (d.t) { S.tab === d.t && d.t === 'alb' ? go(null) : (S.tab = d.t, S.sel = null, S.show = 180, $('main').dataset.kind = '', draw()); if (d.t === 'set') meter(); }
   else if (d.b) act(d.b, S.sel); else if (d.ra) binAlbum(d.ra);
   else if (d.i) { if (S.tab === 'bin') binItem(d.i); else if (S.sel) { S.sel.has(d.i) ? S.sel.delete(d.i) : S.sel.add(d.i); draw(); } else view(d.i); }
@@ -438,7 +449,7 @@ async function start() {
   claude.use('assets').then(a => { assets = a; if (S.tab === 'set') meter(); }); claude.use('downloads').then(x => { dl = x; if (!S.locked) draw(); });
   const dead = e => { clearTimeout(slow); console.warn(e); S.locked ? stuck(() => tr('Mất kết nối với kho. Hãy tải lại trang.')) : toast(tr('Mất kết nối với kho. Hãy tải lại trang.'), 6e5); };
   setDoc().onSnapshot(s => {
-    if (!s.exists && s.metadata.fromCache) return; clearTimeout(slow); const first = !S.gotSet; S.gotSet = true; S.set = s.exists ? s.data() : null; if (S.set?.lang) setLang(S.set.lang);
+    if (!s.exists && s.metadata.fromCache) return; clearTimeout(slow); const first = !S.gotSet; S.gotSet = true; S.set = s.exists ? s.data() : null; if (S.set?.lang) setLang(S.set.lang); if (S.set) setColor(S.set.color);
     if (!first) return draw();
     if (S.set?.pin) gate(); else create(() => tr('Tạo mã PIN'), async p => { const r = rnd(12); await put(async () => setDoc().set({ pin: { ...await seal(p), n: p.length }, rec: await seal(r), auto: 1, cols: 4, sort: 'new', qual: 'full', lang: LANG })); S.set ||= (await setDoc().get()).data(); enter(); await showRec(r); });
   }, dead);

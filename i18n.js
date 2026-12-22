@@ -29,6 +29,19 @@ Chiếu tiếp|Resume
 trên khoảng|of about
 trình duyệt cho phép|allowed by the browser
 Ảnh và video chỉ nằm trong trình duyệt trên máy này, không gửi lên mạng. Xóa dữ liệu trình duyệt là mất hết, nên hãy giữ thêm một bản ở nơi khác. Mã PIN chỉ che màn hình, không mã hóa tệp.|Photos and videos stay in the browser on this device and are never uploaded. Clearing browser data erases everything, so keep another copy elsewhere. The PIN only hides the screen; it does not encrypt files.
+Màu giao diện|Interface color
+Xanh dương|Blue
+Đỏ|Red
+Tím|Purple
+Hồng|Pink
+Xanh ngọc|Teal
+Đen|Black
+mục?|items?
+Xóa?|Delete?
+Mục này sẽ chuyển vào Thùng rác.|This item will be moved to the Trash.
+Các mục này sẽ chuyển vào Thùng rác.|These items will be moved to the Trash.
+Bản gốc vẫn còn trong ứng dụng Ảnh. Sau khi kiểm tra ảnh trong kho, bạn mở ứng dụng Ảnh, chọn các ảnh đó rồi bấm thùng rác để xóa.|The originals are still in the Photos app. Once you've checked the items here, open Photos, select them and tap the trash button to delete them.
+Không nhắc lại|Don't remind me
 Ảnh gốc|Original
 Đang khóa|Locked
 mục|items
