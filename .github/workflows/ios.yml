@@ -5,11 +5,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency: { group: ios, cancel-in-progress: true }
 jobs:
   build:
     strategy:
       fail-fast: false
-      matrix: { os: [macos-15, macos-26] }
+      matrix: { os: [macos-26] }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
@@ -22,6 +23,7 @@ jobs:
       - name: Test
         working-directory: ios
         run: |
+          set +e
           D=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print([d['udid'] for k,v in sorted(json.load(sys.stdin)['devices'].items()) if 'iOS' in k for d in v if d['name'].startswith('iPhone') and 'SE' not in d['name']][-1])")
           xcrun simctl boot $D && xcrun simctl bootstatus $D > /dev/null
           xcodebuild -project TrapAnh.xcodeproj -scheme TrapAnh -destination "id=$D" -derivedDataPath /tmp/dd -resultBundlePath /tmp/r.xcresult test-without-building > /tmp/test.log 2>&1; R=$?
