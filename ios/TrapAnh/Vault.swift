@@ -3,19 +3,43 @@ import ImageIO
 import AVFoundation
 
 struct Album: Codable, Identifiable, Hashable {
-    var id = UUID(), name: String, parent: UUID?, lock: Seal? = nil, deleted: Date? = nil, created = Date.now
+    var id = UUID()
+    var name: String
+    var parent: UUID?
+    var lock: Seal? = nil
+    var deleted: Date? = nil
+    var created = Date.now
     static func == (a: Album, b: Album) -> Bool { a.id == b.id && a.name == b.name && a.parent == b.parent && a.lock == b.lock && a.deleted == b.deleted }
     func hash(into h: inout Hasher) { h.combine(id) }
 }
 
 struct Item: Codable, Identifiable, Hashable {
-    var id = UUID(), album: UUID, file: String, thumb: String, live: String?, video = false, name: String
-    var taken: Date, added = Date.now, width = 0, height = 0, seconds = 0.0, bytes: Int64 = 0, favorite = false, deleted: Date? = nil
+    var id = UUID()
+    var album: UUID
+    var file: String
+    var thumb: String
+    var live: String?
+    var video = false
+    var name: String
+    var taken: Date
+    var added = Date.now
+    var width = 0
+    var height = 0
+    var seconds = 0.0
+    var bytes: Int64 = 0
+    var favorite = false
+    var deleted: Date? = nil
 }
 
 private struct Library: Codable { var albums: [Album] = []; var items: [Item] = [] }
 
-struct Confirm: Identifiable { let id = UUID(); var title: String, text: String, button: String; var action: @MainActor () -> Void }
+struct Confirm: Identifiable {
+    let id = UUID()
+    var title: String
+    var text: String
+    var button: String
+    var action: @MainActor () -> Void
+}
 
 @MainActor @Observable final class Vault {
     static let shared = Vault()
