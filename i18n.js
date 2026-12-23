@@ -254,7 +254,7 @@ Tôi đã lưu|I've saved it
 Đã sao chép|Copied
 Chưa sao chép được. Hãy chạm giữ vào mã để chép.|Couldn't copy. Touch and hold the code to copy it.
 Đặt lại mã PIN|Reset PIN
-Tráp ảnh|Photo box
+Minhducphoto|Minhducphoto
 Đang mở kho…|Opening your vault…
 Chưa kết nối được với kho. Hãy kiểm tra mạng, app vẫn đang thử lại.|Can't reach your vault yet. Check your connection; the app is still trying.
 Hãy mở trang này trong Claude để dùng kho ảnh.|Open this page in Claude to use your vault.

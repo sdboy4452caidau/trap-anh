@@ -1,4 +1,4 @@
-# Tráp ảnh (Photo box)
+# Minhducphoto
 
 Kho ảnh và video riêng tư chạy trong trình duyệt, khóa bằng mã PIN, có Tiếng Việt và English.
 
