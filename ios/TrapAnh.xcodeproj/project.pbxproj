@@ -57,7 +57,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Tráp ảnh";
+				INFOPLIST_KEY_CFBundleDisplayName = "Minhducphoto";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Để nhập ảnh, giữ nguyên Live Photo và xóa bản gốc khi bạn cho phép.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Để lưu ảnh từ kho trở lại ứng dụng Ảnh.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Để chụp ảnh và quay video thẳng vào kho.";
@@ -82,7 +82,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Tráp ảnh";
+				INFOPLIST_KEY_CFBundleDisplayName = "Minhducphoto";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Để nhập ảnh, giữ nguyên Live Photo và xóa bản gốc khi bạn cho phép.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Để lưu ảnh từ kho trở lại ứng dụng Ảnh.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Để chụp ảnh và quay video thẳng vào kho.";

@@ -1,4 +1,4 @@
-# Tráp ảnh cho iPhone
+# Minhducphoto cho iPhone
 
 Cần: máy Mac có Xcode 16 trở lên, iPhone chạy iOS 17 trở lên, cáp nối và một Apple ID.
 
