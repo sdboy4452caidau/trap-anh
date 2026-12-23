@@ -3,14 +3,14 @@ import ImageIO
 import AVFoundation
 
 struct Album: Codable, Identifiable, Hashable {
-    var id = UUID(), name: String, parent: UUID?, lock: Seal?, deleted: Date?, created = Date.now
+    var id = UUID(), name: String, parent: UUID?, lock: Seal? = nil, deleted: Date? = nil, created = Date.now
     static func == (a: Album, b: Album) -> Bool { a.id == b.id && a.name == b.name && a.parent == b.parent && a.lock == b.lock && a.deleted == b.deleted }
     func hash(into h: inout Hasher) { h.combine(id) }
 }
 
 struct Item: Codable, Identifiable, Hashable {
     var id = UUID(), album: UUID, file: String, thumb: String, live: String?, video = false, name: String
-    var taken: Date, added = Date.now, width = 0, height = 0, seconds = 0.0, bytes: Int64 = 0, favorite = false, deleted: Date?
+    var taken: Date, added = Date.now, width = 0, height = 0, seconds = 0.0, bytes: Int64 = 0, favorite = false, deleted: Date? = nil
 }
 
 private struct Library: Codable { var albums: [Album] = []; var items: [Item] = [] }
