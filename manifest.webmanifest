@@ -1,6 +1,6 @@
 {
-  "name": "Tráp ảnh",
-  "short_name": "Tráp ảnh",
+  "name": "Minhducphoto",
+  "short_name": "Minhducphoto",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -396,7 +396,7 @@ const binAlbum = guard(async id => {
 });
 
 /* ---------- Màn hình khóa ---------- */
-const L = { buf: '', need: 0, on: null, busy: false, miss: 0, again: () => say(tr('Tráp ảnh'), tr('Đang mở kho…')) };
+const L = { buf: '', need: 0, on: null, busy: false, miss: 0, again: () => say(tr('Minhducphoto'), tr('Đang mở kho…')) };
 function words() { // chữ cố định trên màn hình khóa
   document.documentElement.lang = LANG; $('pad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 'ok', 0, 'del'].map(k => `<button data-p="${k}"${k === 'ok' ? ' class="t"' : k === 'del' ? tr(' class="t" aria-label="Xóa một số"') : ''}>${k === 'ok' ? tr('Xong') : k === 'del' ? ic('del') : k}</button>`).join('');
   $('forgot').textContent = tr('Quên mã PIN?'); $('lg').textContent = LANG === 'vi' ? 'English' : 'Tiếng Việt'; $('lg').lang = LANG === 'vi' ? 'en' : 'vi'; $('lock').ariaLabel = tr('Màn hình khóa'); $('pick').ariaLabel = tr('Nhập ảnh và video'); $('cam').ariaLabel = tr('Chụp ảnh');
@@ -438,7 +438,7 @@ let away = 0;
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (R?.on) toggle(false); away = Date.now(); if (!S.locked && !S.picking) $('veil').hidden = false; } else { $('veil').hidden = true; const m = S.set?.auto ?? 1; if (!S.locked && !S.picking && away && Date.now() - away >= m * 6e4) lock(); S.picking = false; } });
 
 /* ---------- Khởi động ---------- */
-const stuck = f => { if (S.set) return; L.again = () => say(tr('Tráp ảnh'), f()); L.again(); };
+const stuck = f => { if (S.set) return; L.again = () => say(tr('Minhducphoto'), f()); L.again(); };
 async function start() {
   words(); L.again();
   const slow = setTimeout(() => stuck(() => tr('Chưa kết nối được với kho. Hãy kiểm tra mạng, app vẫn đang thử lại.')), 10000);
