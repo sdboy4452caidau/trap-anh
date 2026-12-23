@@ -26,6 +26,7 @@ jobs:
           set +e
           D=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print([d['udid'] for k,v in sorted(json.load(sys.stdin)['devices'].items()) if 'iOS' in k for d in v if d['name'].startswith('iPhone') and 'SE' not in d['name']][-1])")
           xcrun simctl boot $D && xcrun simctl bootstatus $D > /dev/null
+          xcrun simctl install $D /tmp/dd/Build/Products/Debug-iphonesimulator/TrapAnh.app; xcrun simctl privacy $D grant photos com.sdboy4452caidau.trapanh; sleep 20
           xcodebuild -project TrapAnh.xcodeproj -scheme TrapAnh -destination "id=$D" -derivedDataPath /tmp/dd -resultBundlePath /tmp/r.xcresult test-without-building > /tmp/test.log 2>&1; R=$?
           grep -E "error:|Test Case.*(passed|failed)" /tmp/test.log | sort -u | sed 's/^/TEST /'
           xcrun xcresulttool export attachments --path /tmp/r.xcresult --output-path /tmp/att > /dev/null 2>&1
